@@ -1,0 +1,14 @@
+/home/bender/Descargas/leñador-adrianbot-transporte-gestdesolycitaprev-tarjtransporpubmad/leñador-adrianbot/Scrippts/dotnet/macOS/FacilitadorMacOS/bin/Debug/net10.0/FacilitadorMacOS
+/home/bender/Descargas/leñador-adrianbot-transporte-gestdesolycitaprev-tarjtransporpubmad/leñador-adrianbot/Scrippts/dotnet/macOS/FacilitadorMacOS/bin/Debug/net10.0/FacilitadorMacOS.deps.json
+/home/bender/Descargas/leñador-adrianbot-transporte-gestdesolycitaprev-tarjtransporpubmad/leñador-adrianbot/Scrippts/dotnet/macOS/FacilitadorMacOS/bin/Debug/net10.0/FacilitadorMacOS.runtimeconfig.json
+/home/bender/Descargas/leñador-adrianbot-transporte-gestdesolycitaprev-tarjtransporpubmad/leñador-adrianbot/Scrippts/dotnet/macOS/FacilitadorMacOS/bin/Debug/net10.0/FacilitadorMacOS.dll
+/home/bender/Descargas/leñador-adrianbot-transporte-gestdesolycitaprev-tarjtransporpubmad/leñador-adrianbot/Scrippts/dotnet/macOS/FacilitadorMacOS/bin/Debug/net10.0/FacilitadorMacOS.pdb
+/home/bender/Descargas/leñador-adrianbot-transporte-gestdesolycitaprev-tarjtransporpubmad/leñador-adrianbot/Scrippts/dotnet/macOS/FacilitadorMacOS/obj/Debug/net10.0/FacilitadorMacOS.GeneratedMSBuildEditorConfig.editorconfig
+/home/bender/Descargas/leñador-adrianbot-transporte-gestdesolycitaprev-tarjtransporpubmad/leñador-adrianbot/Scrippts/dotnet/macOS/FacilitadorMacOS/obj/Debug/net10.0/FacilitadorMacOS.AssemblyInfoInputs.cache
+/home/bender/Descargas/leñador-adrianbot-transporte-gestdesolycitaprev-tarjtransporpubmad/leñador-adrianbot/Scrippts/dotnet/macOS/FacilitadorMacOS/obj/Debug/net10.0/FacilitadorMacOS.AssemblyInfo.cs
+/home/bender/Descargas/leñador-adrianbot-transporte-gestdesolycitaprev-tarjtransporpubmad/leñador-adrianbot/Scrippts/dotnet/macOS/FacilitadorMacOS/obj/Debug/net10.0/FacilitadorMacOS.csproj.CoreCompileInputs.cache
+/home/bender/Descargas/leñador-adrianbot-transporte-gestdesolycitaprev-tarjtransporpubmad/leñador-adrianbot/Scrippts/dotnet/macOS/FacilitadorMacOS/obj/Debug/net10.0/FacilitadorMacOS.dll
+/home/bender/Descargas/leñador-adrianbot-transporte-gestdesolycitaprev-tarjtransporpubmad/leñador-adrianbot/Scrippts/dotnet/macOS/FacilitadorMacOS/obj/Debug/net10.0/refint/FacilitadorMacOS.dll
+/home/bender/Descargas/leñador-adrianbot-transporte-gestdesolycitaprev-tarjtransporpubmad/leñador-adrianbot/Scrippts/dotnet/macOS/FacilitadorMacOS/obj/Debug/net10.0/FacilitadorMacOS.pdb
+/home/bender/Descargas/leñador-adrianbot-transporte-gestdesolycitaprev-tarjtransporpubmad/leñador-adrianbot/Scrippts/dotnet/macOS/FacilitadorMacOS/obj/Debug/net10.0/FacilitadorMacOS.genruntimeconfig.cache
+/home/bender/Descargas/leñador-adrianbot-transporte-gestdesolycitaprev-tarjtransporpubmad/leñador-adrianbot/Scrippts/dotnet/macOS/FacilitadorMacOS/obj/Debug/net10.0/ref/FacilitadorMacOS.dll
