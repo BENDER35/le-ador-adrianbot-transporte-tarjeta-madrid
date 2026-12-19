@@ -1,0 +1,33 @@
+# .NET
+**/bin/
+**/obj/
+*.user
+
+# Java
+*.class
+*.jar
+
+# Python
+__pycache__/
+*.pyc
+
+# Flutter / Dart
+.dart_tool/
+.packages
+.pub-cache/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+ios/Pods/
+ios/.symlinks/
+android/.gradle/
+android/local.properties
+macos/Pods/
+
+# Sistemas
+.DS_Store
+Thumbs.db
+
+# Artefactos de release (se publican en GitHub Releases, no en el árbol)
+artifacts/
+release_*.zip

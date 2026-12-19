@@ -1,0 +1,31 @@
+name: Mirror a GitLab
+
+on:
+  push:
+    branches:
+      - "**"
+    tags:
+      - "**"
+  workflow_dispatch:
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    if: ${{ !contains(github.event.head_commit.message || '', '[skip mirror]') }}
+    steps:
+      - name: Checkout completo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Empujar espejo a GitLab
+        env:
+          GL_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GL_TOKEN}" ]; then
+            echo "Falta el secreto GITLAB_TOKEN en GitHub Actions" >&2
+            exit 1
+          fi
+          git push --mirror "https://oauth2:${GL_TOKEN}@gitlab.com/BENDER_5000/le-ador-adrianbot-transporte-tarjeta-madrid.git"

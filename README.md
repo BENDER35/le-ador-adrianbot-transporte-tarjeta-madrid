@@ -1,104 +1,134 @@
-# Leñador Adrian-Bot Modo Facilitador del Transporte Público Renfe-Metro de la Comunidad de Madrid
+# Leñador Adrian-Bot · Modo facilitador del transporte público Renfe-Metro de la Comunidad de Madrid
 
-## Descripción general
+Herramienta multiplataforma de **apoyo** para preparar gestiones de la **Tarjeta de Transporte Público de la Comunidad de Madrid**:
 
-**Leñador Adrian-Bot** es una aplicación multiplataforma diseñada para facilitar la solicitud y gestión de la tarjeta de transporte público de la Comunidad de Madrid, permitiendo:
-
+- Solicitud de **cita previa** en oficinas de gestión de la tarjeta.
 - Solicitud de trámite **presencial** y **telemático**.
-- Solicitud de **cita previa** para acceder a las oficinas de gestión de la tarjeta.
-- Entrega **instantánea** de la tarjeta (digital o física).
-- Soporte de todos los métodos de identificación en la web de la tarjeta de transporte.
-- Gestión de **extravío** de la tarjeta.
+- Preparación de la **entrega inmediata** de la tarjeta (digital de demostración con QR y opción de tarjeta física).
+- Gestión de **extravío/robo**: bloqueo preparado, reposición y traslado de saldo y abono.
+- **Todos los métodos de identificación** contemplados en el portal: certificado digital/eDNI (NFC), Cl@ve PIN, Cl@ve Permanente, Cl@ve Móvil, usuario/contraseña y sello electrónico o representación.
+- Consulta de billetes, abonos por franja de edad y descuentos por discapacidad y familia numerosa.
 
-El programa está organizado en varias versiones según el sistema operativo y lenguaje de programación:
+> [!IMPORTANT]
+> Este proyecto **no pide ni almacena contraseñas** y los códigos que genera (`CITA-`, `TRAMITE-`, `EXT-`, `TTP-MAD-DEMO-`) son **de demostración**. Para tramitar de verdad, confirma siempre en el portal oficial de la Comunidad de Madrid:
+> https://www.comunidad.madrid/servicios/transporte/tarjeta-transporte-publico
 
-- **Versión Windows** en .NET (C#)
-- **Versión Linux** en .NET (C#)
-- **Versión Linux** en Java
-- **Versión macOS** (modo gráfico / consola)
-- **Versión iOS** (Swift / Flutter)
-- **Versión Android** (Kotlin / Flutter)
+## Estado
 
-## Índice de secciones
+| Plataforma | Tecnología | Ruta | Probado |
+|---|---|---|---|
+| Windows | .NET 10 (C#) | `Scrippts/dotnet/Windows/FacilitadorWindows` | Compila y `selftest` OK |
+| Linux | .NET 10 (C#) | `Scrippts/dotnet/Linux/FacilitadorLinux` | Compila y `selftest` OK |
+| Linux / portable | Java 17+ | `Scrippts/java/Facilitador.java` | Compila y `selftest` OK |
+| macOS | .NET 10 (C#) | `Scrippts/dotnet/macOS/FacilitadorMacOS` | Compila |
+| macOS | Flutter | `Scrippts/flutter` | Código fuente listo para `flutter build macos` |
+| iOS | Flutter | `Scrippts/flutter` | Código fuente listo para `flutter build ipa` |
+| Android | Flutter | `Scrippts/flutter` | Código fuente listo para `flutter build apk` |
+| Cualquiera | Python 3 estándar | `Scrippts/python/facilitador.py` | `unittest` OK |
 
-1. [Guía didáctica](Guide_didactica.md)
-2. [Descripción de billetes y abonos](Descripcion_transporte.md)
-3. [Cómo compilar y ejecutar](#compilaci-n-y-ejecuci-n)
-4. [Mirrors en GitHub y GitLab](#mirrors-en-github-y-gitlab)
-5. [Descargas (release zip)](README.md#release-zip)
+> No se incluyen `.ipa` ni APK firmados: requieren certificados Apple y keystore de Android propios. Las releases entregan el proyecto Flutter y scripts de construcción.
 
----
+## Uso rápido
 
-## Compilación y ejecución
-
-### .NET (Windows)
+### Python (sin dependencias)
 
 ```bash
-cd leñador-adrianbot/Scrippts/dotnet/Windows
-dotnet restore
-dotnet run
+python3 Scrippts/python/facilitador.py --json metodos
+python3 Scrippts/python/facilitador.py --json cita \
+  --documento 12345678Z --metodo clave-pin --fecha 2099-01-15 --hora 10:30
+python3 Scrippts/python/facilitador.py --json tramite --modo telematico \
+  --documento 12345678Z --metodo certificado-digital --entrega-inmediata
+python3 Scrippts/python/facilitador.py --json extravio \
+  --documento 12345678Z --metodo clave-movil --numero-tarjeta TTP000123
+python3 Scrippts/python/facilitador.py menu
 ```
 
-### .NET (Linux)
+### .NET (Windows / Linux / macOS)
 
 ```bash
-cd leñador-adrianbot/Scrippts/dotnet/Linux
-dotnet restore
-dotnet run
+dotnet run --project Scrippts/dotnet/Linux/FacilitadorLinux/FacilitadorLinux.csproj -- \
+  --json selftest
+dotnet run --project Scrippts/dotnet/Windows/FacilitadorWindows/FacilitadorWindows.csproj -- \
+  cita --documento 12345678Z --metodo clave-permanente
+dotnet run --project Scrippts/dotnet/macOS/FacilitadorMacOS/FacilitadorMacOS.csproj -- \
+  --json billetes
 ```
 
-### Java (Linux / Cross-platform)
+### Java
 
 ```bash
-cd leñador-adrianbot/Scrippts/java
+cd Scrippts/java
 javac Facilitador.java
-java Facilitador
+java Facilitador --json selftest
+java Facilitador --json entrega --documento 12345678Z --soporte fisica --seed prueba
 ```
 
-### macOS (consola .NET)
+### iOS / Android / macOS con Flutter
 
 ```bash
-cd leñador-adrianbot/Scrippts/dotnet/macOS
-dotnet restore
-dotnet run
-```
-
-### iOS / Android (Flutter)
-
-```bash
-cd leñador-adrianbot/Scrippts/flutter
+cd Scrippts/flutter
+flutter create --project-name lenador_adrianbot_transporte \
+  --platforms=ios,android,macos .
 flutter pub get
-flutter run   # para iOS o Android conectado
+flutter run -t lib/main.dart
+flutter build apk --release      # Android
+flutter build ipa --release      # iOS (macOS + Xcode)
+flutter build macos --release    # macOS
 ```
 
----
+## Documentación
 
-## Mirrors
+- [Índice de idiomas](docs/INDICE.md)
+- Español: [README](docs/es/README.md) · [Guía didáctica](docs/es/GUIA.md) · [Billetes y abonos](docs/es/TRANSPORTE.md)
+- English: [README](docs/en/README.md) · [Guide](docs/en/GUIA.md) · [Tickets](docs/en/TRANSPORTE.md)
+- Bable: [README](docs/ast/README.md) · [Guía](docs/ast/GUIA.md) · [Transporte](docs/ast/TRANSPORTE.md)
+- Andaluz: [README](docs/and/README.md) · [Guía](docs/and/GUIA.md) · [Transporte](docs/and/TRANSPORTE.md)
+- Valencià: [README](docs/va/README.md) · [Guia](docs/va/GUIA.md) · [Transport](docs/va/TRANSPORTE.md)
+- Euskara: [README](docs/eu/README.md) · [Gida](docs/eu/GUIA.md) · [Txartelak](docs/eu/TRANSPORTE.md)
+- Deutsch: [README](docs/de/README.md) · [Anleitung](docs/de/GUIA.md) · [Tickets](docs/de/TRANSPORTE.md)
+- Marruecí (Darija): [README](docs/ary/README.md) · [Guía](docs/ary/GUIA.md) · [Transporte](docs/ary/TRANSPORTE.md)
+- العربية: [README](docs/ar/README.md) · [الدليل](docs/ar/GUIA.md) · [التذاكر](docs/ar/TRANSPORTE.md)
 
-- **GitHub**: `https://github.com/tu-usuario/leñador-adrianbot`
-- **GitLab**: `https://gitlab.com/tu-usuario/leñador-adrianbot`
+Los archivos raíz `Guide_didactica.md` y `Descripcion_transporte.md` son los equivalentes en español; las versiones traducidas están en `docs/<idioma>/`.
 
-El mirror es **bidireccional**: los cambios realizados en uno se replican automáticamente al otro. Se utiliza un webhook y un script `sync_mirror.sh` que se ejecuta cada X minutos.
+## Pruebas
 
----
+```bash
+python3 -m unittest discover -s tests -v
+python3 Scrippts/python/facilitador.py --json selftest
+dotnet build Scrippts/dotnet/Windows/FacilitadorWindows/FacilitadorWindows.csproj
+dotnet build Scrippts/dotnet/Linux/FacilitadorLinux/FacilitadorLinux.csproj
+dotnet build Scrippts/dotnet/macOS/FacilitadorMacOS/FacilitadorMacOS.csproj
+(cd Scrippts/java && javac Facilitador.java && java Facilitador --json selftest)
+```
 
-## Release (zip)
+Un único comando: `bash tests/run_all_tests.sh`.
 
-Puedes descargar la última versión compilada en formato zip desde la sección *Releases* del repositorio. Incluye todas las versiones de la aplicación para las plataformas soportadas.
+## Mirror bidireccional
 
----
+- GitHub: `https://github.com/BENDER35/le-ador-adrianbot-transporte-tarjeta-madrid`
+- GitLab: `https://gitlab.com/BENDER_5000/le-ador-adrianbot-transporte-tarjeta-madrid`
 
-### Idiomas soportados
+La sincronización automática se define en:
 
-- Español
-- English
-- Bable
-- Andaluz
-- Valencià
-- Euskera
-- Alemán
-- Marroquí (Darija)
-- Árabe
+- `.github/workflows/mirror-a-gitlab.yml` (GitHub → GitLab)
+- `.gitlab-ci.yml` (GitLab → GitHub)
+- `scripts/sync_mirror.sh` (sincronización manual o desde Cron)
 
-Cada archivo de documentación incluye traducciones en estos idiomas.
+Para los pipelines configura los secretos `GITLAB_TOKEN` (GitHub) y `GITHUB_TOKEN` (GitLab) con permisos de escritura. El bucle se corta solo porque un push sin cambios no dispara nuevas ejecuciones.
 
+## Releases
+
+Las releases incluyen:
+
+- `le-ador-adrianbot-source.zip` · `.tar.gz`
+- `le-ador-adrianbot-windows-net10.zip` (+ `FacilitadorWindows.exe`)
+- `le-ador-adrianbot-linux-net10.zip` (+ `FacilitadorLinux`)
+- `le-ador-adrianbot-linux-java.zip` (+ `Facilitador.jar`)
+- `le-ador-adrianbot-macos-net10.zip`
+- `le-ador-adrianbot-ios-flutter.zip`
+- `le-ador-adrianbot-android-flutter.zip`
+
+## Licencia
+
+MIT. Consulta [LICENSE](LICENSE).
