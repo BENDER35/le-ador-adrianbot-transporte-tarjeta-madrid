@@ -28,10 +28,18 @@ url_gitlab() {
 
 git fetch --prune origin || true
 
+empujar() {
+  local destino="$1"
+  # Empuja solo ramas y etiquetas reales; `--mirror` también intentaría empujar
+  # refs remotos ocultos (origin/main, gitlab/main) y los servidores lo rechazan.
+  git push --force "$destino" 'refs/heads/*:refs/heads/*'
+  git push --force "$destino" 'refs/tags/*:refs/tags/*' || true
+}
+
 echo "GitHub -> GitLab"
-git push --mirror "$(url_gitlab)"
+empujar "$(url_gitlab)"
 
 echo "GitLab -> GitHub"
-git push --mirror "$(url_github)"
+empujar "$(url_github)"
 
 echo "Mirror completado."
