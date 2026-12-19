@@ -109,13 +109,17 @@ Un único comando: `bash tests/run_all_tests.sh`.
 - GitHub: `https://github.com/BENDER35/le-ador-adrianbot-transporte-tarjeta-madrid`
 - GitLab: `https://gitlab.com/BENDER_5000/le-ador-adrianbot-transporte-tarjeta-madrid`
 
-La sincronización automática se define en:
+La sincronización automática bidireccional se activa con:
 
-- `.github/workflows/mirror-a-gitlab.yml` (GitHub → GitLab)
-- `.gitlab-ci.yml` (GitLab → GitHub)
-- `scripts/sync_mirror.sh` (sincronización manual o desde Cron)
+- `scripts/sync_mirror_auto.sh`: toma los tokens ya autenticados de `gh` y `glab` y llama a `scripts/sync_mirror.sh`. Está programado para ejecutarse cada 15 minutos en este entorno.
+- `.gitlab-ci.yml`: además empuja GitLab → GitHub en cada push.
+- `.github/workflows/mirror-a-gitlab.yml.example`: plantilla GitHub Actions → GitLab. Se renombra a `.yml` cuando el token de GitHub tenga el permiso `workflow` (el token usado aquí no lo tiene, por lo que no se activó).
 
-Para los pipelines configura los secretos `GITLAB_TOKEN` (GitHub) y `GITHUB_TOKEN` (GitLab) con permisos de escritura. El bucle se corta solo porque un push sin cambios no dispara nuevas ejecuciones.
+El bucle se corta solo: un `git push --mirror` sin cambios no dispara nuevos eventos. Para ejecutar la sincronización a mano:
+
+```bash
+bash scripts/sync_mirror_auto.sh
+```
 
 ## Releases
 
